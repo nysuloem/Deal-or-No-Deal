@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {caseDress} from '../lib/stage.js';
 import {REVEALS,selectReveal,revealRect} from '../lib/reveals.js';
-test('all three white stage models use the new white footage at every prize value',()=>{
- for(const n of [6,9,23]){assert.equal(caseDress(n),'white');for(const value of [.01,10,75,1000,25000,300000,1000000])assert.equal(selectReveal({last:{n,value}}).dress,'white');}
+test('all white stage models use the new white footage at every prize value',()=>{
+ for(const n of [5,6,11,12,13,20,25,26]){assert.equal(caseDress(n),'white');for(const value of [.01,10,75,1000,25000,300000,1000000])assert.equal(selectReveal({last:{n,value}}).dress,'white');}
  assert.equal(REVEALS.filter(c=>c.dress==='white').length,3);
 });
 test('tracked fronts stay inside their footage and amount masks appear without a fade',()=>{

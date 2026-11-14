@@ -1,4 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
+import {usesDifference,scoreFor,differenceText} from '../lib/scoring.js';
 import {REVEALS,revealRect} from '../lib/reveals.js';
 const clips=new Map<string,string>();
 const requests=new Map<string,Promise<string>>();
@@ -21,7 +22,7 @@ export default function RevealPlayer({state,controller}:{state:any,controller:bo
  {ready&&front&&<div className="realLabel numberLabel" style={{left:front[0]+'%',top:front[1]+'%',width:front[2]+'%',height:front[3]+'%'}}><span>{state.last.n}</span></div>}
  {ready&&<div className={'realLabel '+(revealed?'moneyLabel':'numberLabel')} style={{left:rect[0]+'%',top:rect[1]+'%',width:rect[2]+'%',height:rect[3]+'%'}}><span>{revealed?cash(state.last.value):state.last.n}</span></div>}
  </div>
- {state.phase==='finished'&&ready&&revealed&&<div className="winnerBanner">{state.players.filter((p:any)=>state.winners.includes(p.id)).map((p:any)=>p.name).join(' & ')} WINS · {cash(Math.max(...state.players.map((p:any)=>p.deal??p.value)))}</div>}
+ {state.phase==='finished'&&ready&&revealed&&<div className="winnerBanner">{state.players.filter((p:any)=>state.winners.includes(p.id)).map((p:any)=>p.name).join(' & ')} {state.winners.length>1?'SHARE THE WIN':'WINS'} · {usesDifference(state)?differenceText(scoreFor(state,state.players.find((p:any)=>state.winners.includes(p.id))))+' vs case':cash(Math.max(...state.players.map((p:any)=>p.deal??p.value)))}</div>}
  </div>
 }
 
